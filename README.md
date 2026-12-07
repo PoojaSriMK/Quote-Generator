@@ -49,4 +49,5 @@ Quote-Generator/
 
 ## Screenshot
 
-![Quote Generator App](screenshot.png)
+<img width="1913" height="921" alt="Screenshot 2026-12-07 132322" src="https://github.com/user-attachments/assets/8bf86a87-87ed-4f2e-ab7e-be434e39768c" />
+

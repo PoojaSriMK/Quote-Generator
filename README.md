@@ -46,5 +46,7 @@ Quote-Generator/
 - If API fails, shows error message and keeps showing saved history
 - Duplicate quotes are ignored using SQLite UNIQUE constraint
 
+
 ## Screenshot
-Add your app screenshot here after running the app.
+
+![Quote Generator App](screenshot.png)

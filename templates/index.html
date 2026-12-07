@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quote Generator</title>
+    <style>
+        body { font-family: Arial; max-width: 700px; margin: 40px auto; padding: 20px; background: #f5f5f5; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px #ddd; }
+        .quote { font-size: 22px; font-style: italic; }
+        .author { text-align: right; color: #555; margin-top: 10px; }
+        button { background: #4CAF50; color: white; padding: 12px 20px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .error { background: #ffe0e0; color: #a00; padding: 10px; border-radius: 8px; margin: 15px 0; }
+        .history-item { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #4CAF50; }
+        small { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>💬 Quote Generator</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="error">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="card">
+        {% if latest %}
+            <p class="quote">"{{ latest['text'] }}"</p>
+            <p class="author">- {{ latest['author'] }}</p>
+            <small>Fetched at: {{ latest['fetched_at'] }}</small>
+        {% else %}
+            <p>No quotes yet. Click below to fetch your first quote!</p>
+        {% endif %}
+        <br><br>
+        <a href="/new"><button>Get New Quote</button></a>
+    </div>
+
+    <h2>Last 10 Quotes - History</h2>
+    {% if history %}
+        {% for q in history %}
+            <div class="history-item">
+                <p>"{{ q['text'] }}"</p>
+                <p><b>- {{ q['author'] }}</b> | <small>{{ q['fetched_at'] }}</small></p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No history yet.</p>
+    {% endif %}
+</body>
+</html>
